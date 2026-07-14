@@ -1,0 +1,1561 @@
+/* ==========================================
+   PROJECT HEARTLOCK
+   MAIN VISUAL SYSTEM
+========================================== */
+
+
+/* ---------- RESET ---------- */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+body{
+
+    width:100vw;
+    overflow-x:hidden;
+
+    background:#05070a;
+
+    color:#e8faff;
+
+    font-family:
+    "Courier New",
+    monospace;
+
+}
+
+
+
+/* ---------- UTILITIES ---------- */
+
+
+.hidden{
+
+    display:none !important;
+
+}
+
+
+
+button{
+
+    font-family:inherit;
+
+    cursor:pointer;
+
+    background:#081018;
+
+    color:#00eaff;
+
+    border:1px solid #00eaff;
+
+    padding:12px 25px;
+
+    letter-spacing:2px;
+
+    transition:.3s;
+
+}
+
+
+button:hover{
+
+    background:#00eaff;
+
+    color:#001015;
+
+    box-shadow:
+    0 0 20px #00eaff;
+
+}
+
+
+
+
+
+/* ==========================================
+   LOADING SCREEN
+========================================== */
+
+
+#loadingScreen{
+
+    width:100vw;
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+
+    radial-gradient(
+        circle,
+        #16232d,
+        #020304
+    );
+
+}
+
+
+
+.loading-content{
+
+    text-align:center;
+
+    width:500px;
+
+}
+
+
+
+.loading-content h1{
+
+    font-size:40px;
+
+    letter-spacing:8px;
+
+    color:#00eaff;
+
+    text-shadow:
+    0 0 20px #00eaff;
+
+}
+
+
+
+.loading-content p{
+
+    margin:25px;
+
+    color:#8bbac7;
+
+}
+
+
+
+.loading-bar{
+
+    height:20px;
+
+    width:100%;
+
+    border:
+
+    2px solid #00eaff;
+
+}
+
+
+
+#loadingProgress{
+
+    height:100%;
+
+    width:0%;
+
+    background:#00eaff;
+
+    box-shadow:
+
+    0 0 20px #00eaff;
+
+}
+
+
+
+
+
+
+
+/* ==========================================
+   MAIN GAME
+========================================== */
+
+
+#game{
+
+    width:100%;
+
+    min-height:100vh;
+    position:relative;
+
+    overflow:hidden;
+
+    background:
+
+    radial-gradient(
+        circle at center,
+        #14222b,
+        #030506 70%
+    );
+
+}
+
+
+
+#particles{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    background-image:
+
+    radial-gradient(
+        circle,
+        rgba(0,234,255,.5) 2px,
+        transparent 3px
+    );
+
+    background-size:
+    120px 120px;
+
+    animation:
+
+    drift 20s linear infinite;
+
+}
+
+
+
+@keyframes drift{
+
+
+from{
+
+    transform:
+    translateY(0);
+
+}
+
+
+to{
+
+    transform:
+    translateY(-200px);
+
+}
+
+
+}
+
+
+
+
+
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+
+header{
+
+    position:absolute;
+
+    top:30px;
+
+    width:100%;
+
+    text-align:center;
+
+    z-index:5;
+
+}
+
+
+header h1{
+
+    font-size:35px;
+
+    letter-spacing:10px;
+
+    color:#00eaff;
+
+}
+
+
+header p{
+
+    color:#8faeb7;
+
+    letter-spacing:5px;
+
+}
+
+
+
+
+
+
+
+/* ==========================================
+   VAULT ROOM
+========================================== */
+
+
+#vaultRoom{
+
+    width:100%;
+
+    height:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    position:relative;
+
+}
+
+
+
+
+
+
+/* ==========================================
+   VAULT DOOR
+========================================== */
+
+
+#vault{
+
+    width:430px;
+
+    height:430px;
+
+    border-radius:50%;
+
+    position:relative;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+
+    background:
+
+    radial-gradient(
+        circle,
+        #555,
+        #111 65%
+    );
+
+
+    box-shadow:
+
+    0 0 80px rgba(0,234,255,.4);
+
+}
+
+
+
+.vault-ring{
+
+    position:absolute;
+
+    border-radius:50%;
+
+}
+
+
+
+.ring-one{
+
+    inset:20px;
+
+    border:
+
+    8px solid #aaa;
+
+    animation:
+
+    spin 20s linear infinite;
+
+}
+
+
+
+.ring-two{
+
+    inset:60px;
+
+    border:
+
+    4px dashed #00eaff;
+
+    animation:
+
+    spinReverse 15s linear infinite;
+
+}
+
+
+
+
+.vault-wheel{
+
+    width:200px;
+
+    height:200px;
+
+    border-radius:50%;
+
+    border:
+
+    10px solid #777;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+
+
+.wheel-center{
+
+    font-size:80px;
+
+    color:#00eaff;
+
+    text-shadow:
+
+    0 0 20px #00eaff;
+
+}
+
+
+
+
+
+@keyframes spin{
+
+
+to{
+
+transform:rotate(360deg);
+
+}
+
+}
+
+
+
+@keyframes spinReverse{
+
+
+to{
+
+transform:rotate(-360deg);
+
+}
+
+}
+
+
+
+
+
+
+
+/* ==========================================
+   BOLTS
+========================================== */
+
+
+.bolt{
+
+    position:absolute;
+
+    width:25px;
+
+    height:100px;
+
+    background:#222;
+
+    border:
+
+    2px solid #777;
+
+}
+
+
+
+.bolt-one{
+
+    top:-50px;
+
+}
+
+
+.bolt-two{
+
+    right:-50px;
+
+}
+
+
+.bolt-three{
+
+    bottom:-50px;
+
+}
+
+
+
+
+
+
+
+/* ==========================================
+   TERMINALS
+========================================== */
+
+
+.terminal{
+
+    width:220px;
+
+    height:200px;
+
+    background:
+
+    linear-gradient(
+        145deg,
+        #101820,
+        #05070a
+    );
+
+
+    border:
+
+    2px solid #263b45;
+
+
+    padding:25px;
+
+    text-align:center;
+
+
+    position:absolute;
+
+
+    box-shadow:
+
+    0 0 25px rgba(0,234,255,.15);
+
+}
+
+
+
+.terminal-light{
+
+    width:12px;
+
+    height:12px;
+
+    border-radius:50%;
+
+    background:red;
+
+    margin:auto;
+
+    margin-bottom:15px;
+
+    box-shadow:
+
+    0 0 15px red;
+
+}
+
+
+
+.terminal h3{
+
+    color:#758c95;
+
+}
+
+
+
+.terminal h2{
+
+    margin:
+
+    15px 0;
+
+    color:#00eaff;
+
+}
+
+
+
+
+.left-terminal{
+
+    left:8%;
+
+}
+
+
+.right-top-terminal{
+
+    right:8%;
+
+    top:30%;
+
+}
+
+
+.right-bottom-terminal{
+
+    right:8%;
+
+    bottom:15%;
+
+}
+
+
+
+
+
+
+
+/* ==========================================
+   STATUS
+========================================== */
+
+
+#statusPanel{
+
+    position:absolute;
+
+    bottom:30px;
+
+    left:30px;
+
+    width:300px;
+
+    padding:20px;
+
+    background:#070d12;
+
+    border:
+
+    1px solid #1b3845;
+
+}
+
+
+
+.statusRow{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    padding:10px 0;
+
+    color:#8faeb7;
+
+}
+
+
+
+
+
+/* ==========================================
+   PUZZLE SCREENS
+========================================== */
+
+
+.puzzleScreen{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    radial-gradient(
+        circle,
+        #152631,
+        #020304
+    );
+
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:30px;
+
+}
+
+
+
+.terminalWindow{
+
+    width:500px;
+
+    padding:40px;
+
+    border:
+
+    2px solid #00eaff;
+
+    background:#020608;
+
+    box-shadow:
+
+    0 0 40px #00eaff;
+
+    text-align:center;
+
+}
+
+
+
+#cipherText{
+
+    margin:40px;
+
+    color:#00ff88;
+
+    font-size:30px;
+
+}
+
+
+
+
+input{
+
+    padding:15px;
+
+    background:#000;
+
+    color:#00ff88;
+
+    border:
+
+    1px solid #00ff88;
+
+    font-family:inherit;
+
+}
+
+
+
+
+
+#memoryGrid{
+
+    display:grid;
+
+    grid-template-columns:
+
+    repeat(8,40px);
+
+    gap:5px;
+
+}
+
+
+
+.memoryCell{
+
+    width:40px;
+
+    height:40px;
+
+    background:#111;
+
+    border:
+
+    1px solid #345;
+
+}
+
+
+
+.memoryCell.active{
+
+    background:#00eaff;
+
+    box-shadow:
+
+    0 0 15px #00eaff;
+
+}
+
+
+
+
+/* ==========================================
+   FINAL VAULT
+========================================== */
+
+
+#finalVault{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#05080a;
+
+    overflow:auto;
+
+}
+
+
+
+#finalVault h1{
+
+    color:#00ff88;
+
+    font-size:50px;
+
+    text-shadow:
+
+    0 0 20px #00ff88;
+
+}
+
+/* =====================================
+   CIPHER EFFECTS
+===================================== */
+
+
+#cipherText.error{
+
+color:#ff3344;
+
+text-shadow:
+
+0 0 15px red;
+
+animation:
+
+shake .3s;
+
+}
+
+
+
+@keyframes shake{
+
+
+0%{
+
+transform:translateX(0);
+
+}
+
+
+25%{
+
+transform:translateX(-10px);
+
+}
+
+
+50%{
+
+transform:translateX(10px);
+
+}
+
+
+75%{
+
+transform:translateX(-10px);
+
+}
+
+
+100%{
+
+transform:translateX(0);
+
+}
+
+
+}
+
+/* =====================================
+   MEMORY MATRIX EFFECTS
+===================================== */
+
+
+#memoryGrid{
+
+padding:20px;
+
+border:2px solid #00eaff;
+
+background:#020608;
+
+box-shadow:
+
+0 0 30px rgba(0,234,255,.4);
+
+}
+
+
+
+#memoryGrid.success{
+
+animation:
+
+memorySuccess .7s;
+
+}
+
+
+
+#memoryGrid.failure{
+
+animation:
+
+memoryFailure .7s;
+
+}
+
+
+
+@keyframes memorySuccess{
+
+
+0%{
+
+box-shadow:
+0 0 10px #00ff88;
+
+}
+
+
+100%{
+
+box-shadow:
+0 0 60px #00ff88;
+
+}
+
+
+}
+
+
+
+
+@keyframes memoryFailure{
+
+
+0%,100%{
+
+transform:translateX(0);
+
+}
+
+
+25%{
+
+transform:translateX(-10px);
+
+}
+
+
+75%{
+
+transform:translateX(10px);
+
+}
+
+
+}
+
+/* =====================================
+   QUIZ TERMINAL
+===================================== */
+
+
+#quizBox{
+
+width:600px;
+
+padding:40px;
+
+background:#020608;
+
+border:
+
+2px solid #00eaff;
+
+box-shadow:
+
+0 0 40px rgba(0,234,255,.4);
+
+text-align:center;
+
+}
+
+
+
+#quizQuestion{
+
+color:#00eaff;
+
+line-height:1.8;
+
+}
+
+
+
+#quizAnswers{
+
+display:flex;
+
+flex-direction:column;
+
+gap:15px;
+
+margin-top:30px;
+
+}
+
+
+
+.quizOption{
+
+width:100%;
+
+}
+
+
+
+.quizOption:disabled{
+
+opacity:.7;
+
+cursor:not-allowed;
+
+}
+
+
+
+#quizMessage{
+
+font-size:20px;
+
+color:#00ff88;
+
+letter-spacing:3px;
+
+}
+
+/* =====================================
+   VAULT OPENING EFFECTS
+===================================== */
+
+
+.verification{
+
+margin-top:40px;
+
+font-size:28px;
+
+color:#00ff88;
+
+text-shadow:
+
+0 0 20px #00ff88;
+
+letter-spacing:5px;
+
+}
+
+
+
+#vault.unlocking{
+
+animation:
+
+vaultShake 1s infinite;
+
+}
+
+
+
+#vault.opened{
+
+transform:
+
+scale(1.15)
+rotate(90deg);
+
+opacity:.2;
+
+}
+
+
+
+
+@keyframes vaultShake{
+
+
+0%{
+
+transform:translateX(0);
+
+}
+
+
+25%{
+
+transform:translateX(-5px);
+
+}
+
+
+50%{
+
+transform:translateX(5px);
+
+}
+
+
+75%{
+
+transform:translateX(-5px);
+
+}
+
+
+100%{
+
+transform:translateX(0);
+
+}
+
+
+}
+
+/* =====================================
+   LOVE LETTER SYSTEM
+===================================== */
+
+
+#letterContainer{
+
+width:min(700px,90vw);
+
+max-height:70vh;
+
+overflow-y:auto;
+
+padding:50px;
+
+background:
+
+linear-gradient(
+145deg,
+#fff8e7,
+#f1dfbd
+);
+
+color:#2b1b12;
+
+font-family:
+
+"Georgia",
+serif;
+
+font-size:22px;
+
+line-height:1.8;
+
+border-radius:5px;
+
+box-shadow:
+
+0 0 60px rgba(255,220,150,.5);
+
+animation:
+
+letterAppear 2s;
+
+}
+
+
+
+.highlight-love{
+
+color:#c2185b;
+
+font-weight:bold;
+
+text-shadow:
+
+0 0 10px rgba(194,24,91,.3);
+
+}
+
+
+
+.highlight-special{
+
+color:#007c91;
+
+font-weight:bold;
+
+}
+
+
+
+.highlight-amore{
+
+color:#b8860b;
+
+font-weight:bold;
+
+font-style:italic;
+
+}
+
+
+
+.highlight-care{
+
+color:#8b4513;
+
+font-weight:bold;
+
+}
+
+
+
+.signature{
+
+display:block;
+
+margin-top:40px;
+
+font-style:italic;
+
+font-size:28px;
+
+text-align:right;
+
+}
+
+
+
+@keyframes letterAppear{
+
+
+from{
+
+opacity:0;
+
+transform:
+
+translateY(50px);
+
+}
+
+
+to{
+
+opacity:1;
+
+transform:
+
+translateY(0);
+
+}
+
+
+}
+
+/* ==========================================================
+   MOBILE + TABLET RESPONSIVE
+   Place this AT THE VERY END of your CSS
+========================================================== */
+
+@media (max-width: 900px){
+
+    body{
+        overflow:auto;
+        height:auto;
+        min-height:100vh;
+    }
+
+    #game{
+        min-height:100vh;
+        height:auto;
+        overflow:auto;
+        padding-bottom:40px;
+    }
+
+    /* ---------------- HEADER ---------------- */
+
+    header{
+        position:relative;
+        top:auto;
+        padding:20px 15px;
+    }
+
+    header h1{
+        font-size:clamp(22px,6vw,34px);
+        letter-spacing:4px;
+    }
+
+    header p{
+        font-size:14px;
+        letter-spacing:2px;
+    }
+
+    /* ---------------- VAULT ROOM ---------------- */
+
+    #vaultRoom{
+        display:flex;
+        flex-direction:column;
+        justify-content:flex-start;
+        align-items:center;
+        gap:25px;
+        padding:20px;
+        height:auto;
+    }
+
+    /* ---------------- VAULT ---------------- */
+
+    #vault{
+        position:relative;
+        left:auto;
+        top:auto;
+        transform:none;
+
+        width:min(75vw,340px);
+        height:min(75vw,340px);
+    }
+
+    .ring-one{
+        inset:5%;
+    }
+
+    .ring-two{
+        inset:15%;
+    }
+
+    .vault-wheel{
+        width:42%;
+        height:42%;
+        border-width:6px;
+    }
+
+    .wheel-center{
+        font-size:clamp(40px,10vw,70px);
+    }
+
+    .bolt{
+        display:none;
+    }
+
+    /* ---------------- TERMINALS ---------------- */
+
+    .terminal{
+        position:relative;
+
+        left:auto;
+        right:auto;
+        top:auto;
+        bottom:auto;
+
+        width:min(92vw,360px);
+        height:auto;
+
+        padding:20px;
+    }
+
+    .terminal h2{
+        font-size:20px;
+    }
+
+    .terminal h3{
+        font-size:14px;
+    }
+
+    .terminal button{
+        width:100%;
+        margin-top:15px;
+    }
+
+    .left-terminal,
+    .right-top-terminal,
+    .right-bottom-terminal{
+        position:relative;
+        transform:none;
+    }
+
+    /* ---------------- STATUS ---------------- */
+
+    #statusPanel{
+        position:relative;
+
+        left:auto;
+        bottom:auto;
+
+        width:min(92vw,360px);
+        margin-bottom:20px;
+    }
+
+    /* ---------------- PUZZLES ---------------- */
+
+    .puzzleScreen{
+        padding:25px 15px;
+        gap:20px;
+    }
+
+    .terminalWindow{
+        width:min(92vw,520px);
+        padding:25px;
+    }
+
+    #cipherText{
+        font-size:clamp(20px,6vw,30px);
+        margin:25px 0;
+        word-break:break-word;
+    }
+
+    input{
+        width:100%;
+        font-size:16px;
+        padding:15px;
+    }
+
+    button{
+        width:100%;
+        min-height:48px;
+    }
+
+    /* ---------------- MEMORY ---------------- */
+
+    #memoryGrid{
+        width:100%;
+        max-width:340px;
+
+        grid-template-columns:repeat(8,1fr);
+
+        gap:5px;
+    }
+
+    .memoryCell{
+        width:100%;
+        aspect-ratio:1;
+        height:auto;
+    }
+
+    /* ---------------- QUIZ ---------------- */
+
+    #quizBox{
+        width:min(92vw,520px);
+        padding:25px;
+    }
+
+    #quizQuestion{
+        font-size:16px;
+    }
+
+    .quizOption{
+        width:100%;
+    }
+
+    /* ---------------- FINAL LETTER ---------------- */
+
+    #finalVault{
+        padding:20px;
+    }
+
+    #finalVault h1{
+        font-size:clamp(30px,8vw,50px);
+        text-align:center;
+    }
+
+    #letterContainer{
+        width:min(92vw,700px);
+        max-height:75vh;
+
+        padding:25px;
+
+        font-size:18px;
+        line-height:1.7;
+    }
+
+}
+
+
+/* ==========================================================
+   LANDSCAPE PHONES
+========================================================== */
+
+@media (max-width:900px) and (orientation:landscape){
+
+    #vaultRoom{
+        display:grid;
+        grid-template-columns:1fr auto 1fr;
+        gap:20px;
+        align-items:center;
+        padding:15px;
+    }
+
+    .left-terminal{
+        justify-self:start;
+    }
+
+    .right-top-terminal,
+    .right-bottom-terminal{
+        justify-self:end;
+    }
+
+    #vault{
+        width:min(45vh,280px);
+        height:min(45vh,280px);
+    }
+
+    #statusPanel{
+        grid-column:1 / span 3;
+        width:100%;
+        max-width:none;
+    }
+
+}

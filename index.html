@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#05070a">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PROJECT HEARTLOCK</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<!-- ==========================
+     LOADING SCREEN
+========================== -->
+
+<section id="loadingScreen">
+
+    <div class="loading-content">
+
+        <h1>PROJECT HEARTLOCK</h1>
+
+        <p>INITIALIZING SECURE MEMORY VAULT</p>
+
+
+        <div class="loading-bar">
+
+            <div id="loadingProgress"></div>
+
+        </div>
+
+
+        <p id="loadingText">
+            SYSTEM CHECK...
+        </p>
+
+    </div>
+
+</section>
+
+
+
+
+<!-- ==========================
+     MAIN GAME AREA
+========================== -->
+
+
+<main id="game" class="hidden">
+
+
+<!-- Ambient background particles -->
+
+<div id="particles"></div>
+
+
+
+<!-- ==========================
+     HEADER
+========================== -->
+
+<header>
+
+<h1>
+PROJECT HEARTLOCK
+</h1>
+
+<p>
+CLASSIFIED EMOTIONAL ARCHIVE
+</p>
+
+</header>
+
+
+
+<!-- ==========================
+     VAULT ROOM
+========================== -->
+
+
+<section id="vaultRoom">
+
+
+<!-- Left terminal -->
+
+<div class="terminal left-terminal"
+     data-puzzle="cipher">
+
+
+<div class="terminal-light"></div>
+
+
+<h3>
+LOCK 01
+</h3>
+
+<h2>
+CIPHER
+</h2>
+
+
+<button class="openPuzzle"
+        data-open="cipherScreen">
+
+ACCESS
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+<!-- THE VAULT -->
+
+
+<div id="vault">
+
+
+<div class="vault-ring ring-one"></div>
+
+<div class="vault-ring ring-two"></div>
+
+<div class="vault-wheel">
+
+<div class="wheel-center">
+◎
+</div>
+
+</div>
+
+
+<!-- locking bolts -->
+
+<div class="bolt bolt-one"></div>
+<div class="bolt bolt-two"></div>
+<div class="bolt bolt-three"></div>
+
+
+
+</div>
+
+
+
+
+
+
+<!-- Right terminals -->
+
+
+<div class="terminal right-top-terminal"
+     data-puzzle="memory">
+
+
+<div class="terminal-light"></div>
+
+
+<h3>
+LOCK 02
+</h3>
+
+<h2>
+MEMORY
+</h2>
+
+
+<button class="openPuzzle"
+        data-open="memoryScreen">
+
+ACCESS
+
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="terminal right-bottom-terminal"
+     data-puzzle="quiz">
+
+
+<div class="terminal-light"></div>
+
+
+<h3>
+LOCK 03
+</h3>
+
+<h2>
+KNOWLEDGE
+</h2>
+
+
+<button class="openPuzzle"
+        data-open="quizScreen">
+
+ACCESS
+
+</button>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+<!-- ==========================
+     STATUS PANEL
+========================== -->
+
+
+<section id="statusPanel">
+
+
+<h2>
+SECURITY STATUS
+</h2>
+
+
+<div class="statusRow">
+
+<span>
+Cipher Lock
+</span>
+
+<span id="cipherStatus">
+LOCKED
+</span>
+
+</div>
+
+
+
+<div class="statusRow">
+
+<span>
+Memory Lock
+</span>
+
+<span id="memoryStatus">
+LOCKED
+</span>
+
+</div>
+
+
+
+<div class="statusRow">
+
+<span>
+Knowledge Lock
+</span>
+
+<span id="quizStatus">
+LOCKED
+</span>
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+<!-- ==========================
+     PUZZLE SCREENS
+========================== -->
+
+
+<section id="puzzleContainer">
+
+
+
+<!-- CIPHER -->
+
+<div id="cipherScreen"
+     class="puzzleScreen hidden">
+
+
+<button class="closePuzzle">
+← RETURN
+</button>
+
+
+<h1>
+CIPHER TERMINAL
+</h1>
+
+
+<div class="terminalWindow">
+
+<p>
+ENCRYPTED MEMORY FILE
+</p>
+
+
+<div id="cipherText">
+████ ████ ████
+</div>
+
+
+<input id="cipherInput"
+       placeholder="ENTER KEYWORD">
+
+
+<button id="decodeButton">
+DECODE
+</button>
+
+
+<p id="cipherMessage"></p>
+
+
+</div>
+
+</div>
+
+
+
+
+
+<!-- MEMORY -->
+
+<div id="memoryScreen"
+     class="puzzleScreen hidden">
+
+
+<button class="closePuzzle">
+← RETURN
+</button>
+
+
+<h1>
+MEMORY MATRIX
+</h1>
+
+
+<p id="memoryInstruction">
+OBSERVE THE PATTERN
+</p>
+
+
+<div id="memoryGrid">
+
+</div>
+
+
+<button id="memorySubmit">
+COMMIT MEMORY
+</button>
+
+
+<p id="memoryMessage"></p>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- QUIZ -->
+
+<div id="quizScreen"
+     class="puzzleScreen hidden">
+
+
+<button class="closePuzzle">
+← RETURN
+</button>
+
+
+<h1>
+IDENTITY VERIFICATION
+</h1>
+
+
+<div id="quizBox">
+
+
+<h2 id="quizQuestion">
+
+</h2>
+
+
+<div id="quizAnswers">
+
+</div>
+
+
+</div>
+
+
+<p id="quizMessage"></p>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- ==========================
+     FINAL VAULT
+========================== -->
+
+
+<section id="finalVault"
+     class="hidden">
+
+
+<h1>
+ACCESS GRANTED
+</h1>
+
+
+<p>
+RECIPIENT VERIFIED
+</p>
+
+
+<button id="openVault">
+
+OPEN ARCHIVE
+
+</button>
+
+
+</section>
+
+
+
+</main>
+
+
+
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+<script src="cipher.js"></script>
+<script src="memory.js"></script>
+<script src="quiz.js"></script>
+<script src="vault.js"></script>
+<script src="letter.js"></script>
+
+</body>
+
+
+</html>
