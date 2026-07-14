@@ -31,14 +31,19 @@ document.getElementById("memoryMessage");
 
 
 
-
-
 // ==========================================
 // SETTINGS
 // ==========================================
 
 
-const GRID_SIZE = 8;
+const GRID_SIZE = 5;
+
+const TOTAL_CELLS = GRID_SIZE * GRID_SIZE;
+
+
+// Number of lights
+
+const LIGHT_COUNT = 8;
 
 
 
@@ -49,6 +54,7 @@ let playerPattern = [];
 let memorySolved = false;
 
 let acceptingInput = false;
+
 
 
 
@@ -68,7 +74,11 @@ function createMemoryGrid(){
 memoryGrid.innerHTML="";
 
 
-for(let i=0;i<64;i++){
+memoryGrid.style.gridTemplateColumns =
+`repeat(${GRID_SIZE}, 1fr)`;
+
+
+for(let i=0;i<TOTAL_CELLS;i++){
 
 
 let cell =
@@ -101,7 +111,6 @@ memoryGrid.appendChild(cell);
 
 
 }
-
 
 
 
@@ -165,6 +174,7 @@ acceptingInput=false;
 
 memoryMessage.innerHTML="";
 
+
 memoryInstruction.innerHTML=
 
 "OBSERVE THE PATTERN";
@@ -191,6 +201,8 @@ showPattern();
 
 
 
+
+
 // ==========================================
 // GENERATE RANDOM PATTERN
 // ==========================================
@@ -200,7 +212,7 @@ function generatePattern(){
 
 
 
-while(pattern.length < MEMORY_DIFFICULTY){
+while(pattern.length < LIGHT_COUNT){
 
 
 
@@ -208,7 +220,7 @@ let number =
 
 Math.floor(
 
-Math.random()*64
+Math.random()*TOTAL_CELLS
 
 );
 
@@ -236,12 +248,21 @@ pattern.push(number);
 
 
 
+
+
 // ==========================================
 // SHOW PATTERN
 // ==========================================
 
 
 function showPattern(){
+
+
+
+acceptingInput=false;
+
+
+clearGrid();
 
 
 
@@ -267,11 +288,14 @@ cells[index]
 
 
 
+
 setTimeout(()=>{
 
 
 clearGrid();
 
+
+playerPattern=[];
 
 
 memoryInstruction.innerHTML=
@@ -283,11 +307,12 @@ acceptingInput=true;
 
 
 
-},MEMORY_SHOW_TIME);
+},1500);
 
 
 
 }
+
 
 
 
@@ -314,8 +339,8 @@ return;
 
 
 
-if(playerPattern.includes(index)){
 
+if(playerPattern.includes(index)){
 
 
 playerPattern =
@@ -361,6 +386,7 @@ cell.classList.add(
 
 
 
+
 // ==========================================
 // SUBMIT
 // ==========================================
@@ -396,13 +422,17 @@ checkMemory();
 
 
 
+
 // ==========================================
 // CHECK ANSWER
 // ==========================================
 
 
-
 function checkMemory(){
+
+
+
+acceptingInput=false;
 
 
 
@@ -423,6 +453,8 @@ playerPattern.includes(item)
 
 
 
+
+
 if(correct){
 
 
@@ -430,13 +462,11 @@ if(correct){
 memorySolved=true;
 
 
-acceptingInput=false;
-
-
 
 memoryInstruction.innerHTML=
 
 "MEMORY VERIFIED";
+
 
 
 memoryMessage.innerHTML=
@@ -458,12 +488,23 @@ completePuzzle("memory");
 else{
 
 
+
 memoryMessage.innerHTML=
 
 "MEMORY MISMATCH";
 
 
+
 flashFailure();
+
+
+
+// Remove wrong attempt
+
+clearGrid();
+
+
+playerPattern=[];
 
 
 
@@ -493,7 +534,7 @@ showPattern();
 
 
 // ==========================================
-// VISUAL EFFECTS
+// CLEAR GRID
 // ==========================================
 
 
@@ -512,6 +553,7 @@ cell.classList.remove(
 );
 
 
+
 });
 
 
@@ -523,6 +565,12 @@ cell.classList.remove(
 
 
 
+
+
+
+// ==========================================
+// VISUAL EFFECTS
+// ==========================================
 
 
 function flashSuccess(){
@@ -549,8 +597,6 @@ memoryGrid.classList.remove(
 
 
 }
-
-
 
 
 
