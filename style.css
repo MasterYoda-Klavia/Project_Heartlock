@@ -772,13 +772,14 @@ input{
 
 #memoryGrid{
 
-    display:grid;
+display:grid;
 
-    grid-template-columns:
+grid-template-columns:
+repeat(5,50px);
 
-    repeat(8,40px);
+gap:8px;
 
-    gap:5px;
+padding:20px;
 
 }
 
@@ -786,9 +787,9 @@ input{
 
 .memoryCell{
 
-    width:40px;
+    width:50px;
 
-    height:40px;
+    height:50px;
 
     background:#111;
 
